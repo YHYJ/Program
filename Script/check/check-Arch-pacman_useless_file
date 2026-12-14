@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: check-Arch-pacman_useless_file
 Author: YJ
 Email: yj1516268@outlook.com
@@ -14,6 +14,8 @@ Attentions:
 Depends:
 - pacman
 !
+
+set -euo pipefail
 
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
@@ -65,11 +67,11 @@ function main() {
   mkdir "$tmp"
   trap 'rm -rf "$tmp"' EXIT
 
-  pacman -Qlq | sort -u > "$db"
+  pacman -Qlq | sort -u >"$db"
 
   find /bin /etc /lib /sbin /usr \
     ! -name lost+found \
-    \( -type d -printf '%p/\n' -o -print \) | sort > "$fs"
+    \( -type d -printf '%p/\n' -o -print \) | sort >"$fs"
 
   comm -23 "$fs" "$db"
 }
@@ -85,22 +87,22 @@ if [[ ${#@} -lt 2 ]]; then
 else
   while true; do
     case $1 in
-      -h | --help)
-        helpInfo
-        shift 1
-        ;;
-      -v | --version)
-        versionInfo
-        shift 1
-        ;;
-      --)
-        shift 1
-        break
-        ;;
-      *)
-        helpInfo
-        exit $err_unknown
-        ;;
+    -h | --help)
+      helpInfo
+      shift 1
+      ;;
+    -v | --version)
+      versionInfo
+      shift 1
+      ;;
+    --)
+      shift 1
+      break
+      ;;
+    *)
+      helpInfo
+      exit $err_unknown
+      ;;
     esac
   done
 fi

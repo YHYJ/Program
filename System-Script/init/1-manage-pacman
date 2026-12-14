@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: 1-manage-pacman
 Author: YJ
 Email: yj1516268@outlook.com
@@ -14,6 +14,8 @@ Attentions:
 Depends:
 - pacman
 !
+
+set -euo pipefail
 
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
@@ -102,34 +104,34 @@ if [[ ${#@} -lt 2 ]]; then
 else
   while true; do
     case $1 in
-      -i | --init)
-        initArchLinuxKey
-        shift 1
-        ;;
-      -a | --add)
-        if askQuestion "Have you initialized pacman keyring? [y/N]: "; then
-          addArchLinuxCNKey
-        else
-          exit $normal
-        fi
-        shift 1
-        ;;
-      -h | --help)
-        helpInfo
-        shift 1
-        ;;
-      -v | --version)
-        versionInfo
-        shift 1
-        ;;
-      --)
-        shift 1
-        break
-        ;;
-      *)
-        helpInfo
-        exit $err_unknown
-        ;;
+    -i | --init)
+      initArchLinuxKey
+      shift 1
+      ;;
+    -a | --add)
+      if askQuestion "Have you initialized pacman keyring? [y/N]: "; then
+        addArchLinuxCNKey
+      else
+        exit $normal
+      fi
+      shift 1
+      ;;
+    -h | --help)
+      helpInfo
+      shift 1
+      ;;
+    -v | --version)
+      versionInfo
+      shift 1
+      ;;
+    --)
+      shift 1
+      break
+      ;;
+    *)
+      helpInfo
+      exit $err_unknown
+      ;;
     esac
   done
 fi

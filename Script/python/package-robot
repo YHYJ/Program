@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: package-robot
 Author: YJ
 Email: yj1516268@outlook.com
@@ -15,6 +15,8 @@ Depends:
 -
 !
 
+set -euo pipefail
+
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
 ####################################################################
@@ -28,7 +30,7 @@ readonly minor_version=20231013
 readonly rel_version=1
 
 #------------------------- Exit Code Variable
-readonly err_unknown=255    # 未知错误
+readonly err_unknown=255 # 未知错误
 
 #------------------------- Parameter Variable
 # description variable
@@ -117,40 +119,40 @@ if [[ ${#@} -lt 2 ]]; then
 else
   while true; do
     case $1 in
-      -a | --all)
-        builder
-        uploader
-        cleaner
-        shift 1
-        ;;
-      -b | --build)
-        builder
-        shift 1
-        ;;
-      -u | --upload)
-        uploader
-        shift 1
-        ;;
-      -c | --clean)
-        cleaner
-        shift 1
-        ;;
-      -h | --help)
-        helpInfo
-        shift 1
-        ;;
-      -v | --version)
-        versionInfo
-        shift 1
-        ;;
-      --)
-        shift 1
-        break
-        ;;
-      *)
-        helpInfo
-        exit $err_unknown
-        ;;
+    -a | --all)
+      builder
+      uploader
+      cleaner
+      shift 1
+      ;;
+    -b | --build)
+      builder
+      shift 1
+      ;;
+    -u | --upload)
+      uploader
+      shift 1
+      ;;
+    -c | --clean)
+      cleaner
+      shift 1
+      ;;
+    -h | --help)
+      helpInfo
+      shift 1
+      ;;
+    -v | --version)
+      versionInfo
+      shift 1
+      ;;
+    --)
+      shift 1
+      break
+      ;;
+    *)
+      helpInfo
+      exit $err_unknown
+      ;;
     esac
   done
 fi

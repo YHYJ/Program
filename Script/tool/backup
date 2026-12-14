@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: backup
 Author: YJ
 Email: yj1516268@outlook.com
@@ -14,6 +14,8 @@ Attentions:
 Depends:
 - bsdtar
 !
+
+set -euo pipefail
 
 TARGET_USER="yj"
 TARGET_GROUP="yj"

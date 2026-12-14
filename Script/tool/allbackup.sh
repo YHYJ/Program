@@ -19,6 +19,8 @@ Depends:
 - rsync
 !
 
+set -euo pipefail
+
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
 ####################################################################
@@ -46,12 +48,12 @@ readonly SOURCE_PATHS=(
 readonly DEFAULT_EXCLUDES=(
     # ".*"           # 排除所有隐藏文件
     # ".*/"          # 排除所有隐藏文件夹
-    "*.tmp"        # 临时文件
-    "*.temp"       # 临时文件
-    "*~"           # 备份文件
-    ".DS_Store"    # macOS系统文件
-    "Thumbs.db"    # Windows系统文件
-    "desktop.ini"  # Windows系统文件
+    "*.tmp"       # 临时文件
+    "*.temp"      # 临时文件
+    "*~"          # 备份文件
+    ".DS_Store"   # macOS系统文件
+    "Thumbs.db"   # Windows系统文件
+    "desktop.ini" # Windows系统文件
     "*~"
     ".*.swp"
     "*.log"
@@ -145,7 +147,7 @@ function listExcludes() {
     echo -e "----------------------------------------"
 
     for i in "${!DEFAULT_EXCLUDES[@]}"; do
-        printf "  %3d. %s\n" "$((i+1))" "${DEFAULT_EXCLUDES[i]}"
+        printf "  %3d. %s\n" "$((i + 1))" "${DEFAULT_EXCLUDES[i]}"
     done
 
     echo -e "----------------------------------------"
@@ -225,11 +227,11 @@ function syncSource() {
     # 根据源路径类型处理目标路径
     if [[ -f "${source_path}" ]]; then
         # 如果是文件，直接在目标路径创建对应文件
-        echo -e "${CYAN}[$((SYNC_FAILED+1))/${TOTAL_SOURCES}] 同步文件: ${source_path} -> ${dest_path}/${base_name}${NC}"
+        echo -e "${CYAN}[$((SYNC_FAILED + 1))/${TOTAL_SOURCES}] 同步文件: ${source_path} -> ${dest_path}/${base_name}${NC}"
         local full_cmd="${cmd} '${source_path}' '${dest_path}/'"
     elif [[ -d "${source_path}" ]]; then
         # 如果是文件夹，在目标路径创建对应文件夹，同步文件夹内容
-        echo -e "${CYAN}[$((SYNC_FAILED+1))/${TOTAL_SOURCES}] 同步文件夹: ${source_path} -> ${dest_path}/${base_name}${NC}"
+        echo -e "${CYAN}[$((SYNC_FAILED + 1))/${TOTAL_SOURCES}] 同步文件夹: ${source_path} -> ${dest_path}/${base_name}${NC}"
         # 使用斜杠确保同步文件夹内容而不是文件夹本身
         local full_cmd="${cmd} '${source_path}/' '${dest_path}/${base_name}/'"
     else
@@ -300,42 +302,42 @@ fi
 
 while true; do
     case $1 in
-        -h|--help)
-            helpInfo
-            exit ${NORMAL}
-            ;;
-        -v|--version)
-            versionInfo
-            exit ${NORMAL}
-            ;;
-        -c|--checksum)
-            USE_CHECKSUM=true
-            shift
-            ;;
-        -n|--dry-run)
-            DRY_RUN=true
-            shift
-            ;;
-        -e|--exclude)
-            USER_EXCLUDES+=("$2")
-            shift 2
-            ;;
-        -d|--disable-defaults)
-            DISABLE_DEFAULTS=true
-            shift
-            ;;
-        -l|--list-excludes)
-            listExcludes
-            exit ${NORMAL}
-            ;;
-        --)
-            shift
-            break
-            ;;
-        *)
-            helpInfo
-            exit ${ERR_UNKNOWN}
-            ;;
+    -h | --help)
+        helpInfo
+        exit ${NORMAL}
+        ;;
+    -v | --version)
+        versionInfo
+        exit ${NORMAL}
+        ;;
+    -c | --checksum)
+        USE_CHECKSUM=true
+        shift
+        ;;
+    -n | --dry-run)
+        DRY_RUN=true
+        shift
+        ;;
+    -e | --exclude)
+        USER_EXCLUDES+=("$2")
+        shift 2
+        ;;
+    -d | --disable-defaults)
+        DISABLE_DEFAULTS=true
+        shift
+        ;;
+    -l | --list-excludes)
+        listExcludes
+        exit ${NORMAL}
+        ;;
+    --)
+        shift
+        break
+        ;;
+    *)
+        helpInfo
+        exit ${ERR_UNKNOWN}
+        ;;
     esac
 done
 

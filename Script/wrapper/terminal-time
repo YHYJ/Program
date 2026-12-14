@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: terminal-time
 Author: YJ
 Email: yj1516268@outlook.com
@@ -14,6 +14,8 @@ Attentions:
 Depends:
 - util-linux
 !
+
+set -euo pipefail
 
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
@@ -61,11 +63,11 @@ function versionInfo() {
 
 #------------------------- Feature Function
 function main() {
-  ls "$timefile" &> /dev/null && rm "$timefile"
-  ls "$txtfile" &> /dev/null && rm "$txtfile"
+  ls "$timefile" &>/dev/null && rm "$timefile"
+  ls "$txtfile" &>/dev/null && rm "$txtfile"
 
   echo -e "\x1b[1;34mFlash Start:\x1b[0m"
-  script -t -a "$txtfile" 2> "$timefile"
+  script -t -a "$txtfile" 2>"$timefile"
   echo -e "\n\x1b[35mFlash Stop\x1b[0m"
 }
 
@@ -80,22 +82,22 @@ if [[ ${#@} -lt 2 ]]; then
 else
   while true; do
     case $1 in
-      -h | --help)
-        helpInfo
-        shift 1
-        ;;
-      -v | --version)
-        versionInfo
-        shift 1
-        ;;
-      --)
-        shift 1
-        break
-        ;;
-      *)
-        helpInfo
-        exit $err_unknown
-        ;;
+    -h | --help)
+      helpInfo
+      shift 1
+      ;;
+    -v | --version)
+      versionInfo
+      shift 1
+      ;;
+    --)
+      shift 1
+      break
+      ;;
+    *)
+      helpInfo
+      exit $err_unknown
+      ;;
     esac
   done
 fi

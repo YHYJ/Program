@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: install-spacevim
 Author: YJ
 Email: yj1516268@outlook.com
@@ -15,6 +15,8 @@ Depends:
 - git
 - make
 !
+
+set -euo pipefail
 
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
@@ -101,22 +103,22 @@ if [[ ${#@} -lt 2 ]]; then
 else
   while true; do
     case $1 in
-      -h | --help)
-        helpInfo
-        shift 1
-        ;;
-      -v | --version)
-        versionInfo
-        shift 1
-        ;;
-      --)
-        shift 1
-        break
-        ;;
-      *)
-        helpInfo
-        exit $err_unknown
-        ;;
+    -h | --help)
+      helpInfo
+      shift 1
+      ;;
+    -v | --version)
+      versionInfo
+      shift 1
+      ;;
+    --)
+      shift 1
+      break
+      ;;
+    *)
+      helpInfo
+      exit $err_unknown
+      ;;
     esac
   done
 fi

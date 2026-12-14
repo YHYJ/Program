@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: time-terminal
 Author: YJ
 Email: yj1516268@outlook.com
@@ -14,6 +14,8 @@ Attentions:
 Depends:
 - util-linux
 !
+
+set -euo pipefail
 
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
@@ -65,7 +67,7 @@ function main() {
   scriptreplay "$timefile" "$txtfile"
   echo -e "Backtrack end"
   echo -e "\n\x1b[35mBacktrack Stop\x1b[0m"
-  script -t -a "$txtfile" 2> "$timefile"
+  script -t -a "$txtfile" 2>"$timefile"
 }
 
 ####################################################################
@@ -79,22 +81,22 @@ if [[ ${#@} -lt 2 ]]; then
 else
   while true; do
     case $1 in
-      -h | --help)
-        helpInfo
-        shift 1
-        ;;
-      -v | --version)
-        versionInfo
-        shift 1
-        ;;
-      --)
-        shift 1
-        break
-        ;;
-      *)
-        helpInfo
-        exit $err_unknown
-        ;;
+    -h | --help)
+      helpInfo
+      shift 1
+      ;;
+    -v | --version)
+      versionInfo
+      shift 1
+      ;;
+    --)
+      shift 1
+      break
+      ;;
+    *)
+      helpInfo
+      exit $err_unknown
+      ;;
     esac
   done
 fi

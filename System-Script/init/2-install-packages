@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: 2-install-packages
 Author: YJ
 Email: yj1516268@outlook.com
@@ -16,6 +16,8 @@ Attentions:
 Depends:
 - pacman
 !
+
+set -euo pipefail
 
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
@@ -73,7 +75,7 @@ function main() {
     trap 'exitProgram' INT # 捕获到 INT(Ctrl+C) 信号，程序退出
 
     if [[ -s $package_list_file ]]; then
-      pacman -S --needed - < "$package_list_file"
+      pacman -S --needed - <"$package_list_file"
     else
       exit $err_file
     fi
@@ -91,22 +93,22 @@ if [[ ${#@} -lt 2 ]]; then
 else
   while true; do
     case $1 in
-      -h | --help)
-        helpInfo
-        shift 1
-        ;;
-      -v | --version)
-        versionInfo
-        shift 1
-        ;;
-      --)
-        shift 1
-        break
-        ;;
-      *)
-        helpInfo
-        exit $err_unknown
-        ;;
+    -h | --help)
+      helpInfo
+      shift 1
+      ;;
+    -v | --version)
+      versionInfo
+      shift 1
+      ;;
+    --)
+      shift 1
+      break
+      ;;
+    *)
+      helpInfo
+      exit $err_unknown
+      ;;
     esac
   done
 fi

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: << !
+: <<!
 Name: benchmarking
 Author: YJ
 Email: yj1516268@outlook.com
@@ -19,6 +19,8 @@ TODO List:
 - TODO(2020-06-19 17:37)：添加设备检测，自动检测是HDD还是SSD
 - TODO(2020-07-22 18:59)：添加其他设备的测试
 !
+
+set -euo pipefail
 
 ####################################################################
 #+++++++++++++++++++++++++ Define Variable ++++++++++++++++++++++++#
@@ -79,7 +81,7 @@ function ddTest() {
     # 测试写入速度
     dd if=/dev/zero of=tempfile bs=1M count=1024 conv=fdatasync,notrunc status=progress
     # 测试无缓冲的读取速度
-    echo 3 > /proc/sys/vm/drop_caches
+    echo 3 >/proc/sys/vm/drop_caches
     dd if=tempfile of=/dev/null bs=1M count=1024 status=progress
     # 测试有缓冲的读取速度
     dd if=tempfile of=/dev/null bs=1M count=1024 status=progress
@@ -98,37 +100,19 @@ if [[ ${#@} -lt 2 ]]; then
 else
   while true; do
     case $1 in
-      -c | --choose)
-        case $2 in
-          all)
-            hdparmTest
-            ddTest
-            shift 1
-            ;;
-          dd)
-            ddTest
-            shift 1
-            ;;
-          hdparm)
-            hdparmTest
-            shift 1
-            ;;
-          --)
-            shift 1
-            break
-            ;;
-          *)
-            echo -e "\n\x1b[31m[✘]\x1b[0m 未知的测试方法 $2"
-            ;;
-        esac
+    -c | --choose)
+      case $2 in
+      all)
+        hdparmTest
+        ddTest
         shift 1
         ;;
-      -h | --help)
-        helpInfo
+      dd)
+        ddTest
         shift 1
         ;;
-      -v | --version)
-        versionInfo
+      hdparm)
+        hdparmTest
         shift 1
         ;;
       --)
@@ -136,9 +120,27 @@ else
         break
         ;;
       *)
-        helpInfo
-        exit $err_unknown
+        echo -e "\n\x1b[31m[✘]\x1b[0m 未知的测试方法 $2"
         ;;
+      esac
+      shift 1
+      ;;
+    -h | --help)
+      helpInfo
+      shift 1
+      ;;
+    -v | --version)
+      versionInfo
+      shift 1
+      ;;
+    --)
+      shift 1
+      break
+      ;;
+    *)
+      helpInfo
+      exit $err_unknown
+      ;;
     esac
   done
 fi
