@@ -4,7 +4,7 @@
 Name: install-tailscale-setup-router.sh
 Author: YJ
 Email: yj1516268@outlook.com
-Created Time: 2020-04-27 11:10:22
+Created Time: 2026-12-13 11:10:22
 
 Description: Tailscale 子网路由器交互式一键配置脚本
 
