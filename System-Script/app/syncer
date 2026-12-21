@@ -248,7 +248,7 @@ function syncer() {
     # 检查状态
     backup_status=${?}
     if [ ${backup_status} -eq 0 ]; then
-      logger "INFO  : 成功备份 ${source_path}"
+      logger "INFO  : 备份成功 ${source_path}"
     else
       logger "ERROR : 备份失败 ${source_path}, 错误代码 ${backup_status}"
     fi
