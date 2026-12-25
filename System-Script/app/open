@@ -102,12 +102,10 @@ function checkCommand() {
 }
 
 function echoFailedFiles() {
-  # 输出无法打开的文件的信息
-  if [ ${#failed_files[@]} -ne 0 ]; then
-    for failed_file in "${failed_files[@]}"; do
-      echo -e "Can not open: ${failed_file}"
-    done
-  fi
+  local failed_file
+  for failed_file in ${failed_files[@]+"${failed_files[@]}"}; do
+    echo -e "Can not open: ${failed_file}"
+  done
 }
 
 function main() {
@@ -150,13 +148,13 @@ function main() {
         fi
       else
         # 将无法打开的文件名添加到数组中
-        failed_files+=("${file}")
+        failed_files+=("${url}")
       fi
     elif [[ "${url}" == http://* || "${url}" == https://* || "${url}" == mailto:* || "${url}" == tel:* ]]; then # URL
       ${OPEN} "${url}" >/dev/null 2>&1
     else
       # 将无法打开的文件名添加到数组中
-      failed_files+=("${file}")
+      failed_files+=("${url#file://}")
     fi
   done
 
