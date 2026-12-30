@@ -68,7 +68,7 @@ DIRECTORY_DOCKER="Docker"
 TARGETS_DOCKER=("backup-docker" "filter-backup" "Run" "Volume")
 # -- 存储端
 DOCKER_STORAGE="YJ-NAS:System/${HOSTNAME}" # 目标存储地址
-DOCKER_STORAGE_TYPE="sync"                 # 同步类型，可选："copy"、"sync"、"bisync"
+DOCKER_STORAGE_TYPE="copy"                 # 同步类型，可选："copy"、"sync"、"bisync"
 DOCKER_STORAGE_DEPTH=2                     # 需要在存储端创建源端 DIRECTORY_* 目录则设为2，否则为1
 
 # Music
