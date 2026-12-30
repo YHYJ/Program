@@ -58,7 +58,7 @@ TARGETS_CLOUD=("Backup-Files" "puller.sh")
 # -- 存储端
 CLOUD_NAME="yj-nas.local"              # 存储端名称
 CLOUD_STORAGE="YJ-NAS:System/YJ-Cloud" # 目标存储地址
-CLOUD_STORAGE_TYPE="sync"              # 同步类型，可选："copy"、"sync"、"bisync"
+CLOUD_STORAGE_TYPE="copy"              # 同步类型，可选："copy"、"sync"、"bisync"
 CLOUD_STORAGE_DEPTH=1                  # 需要在存储端创建源端 DIRECTORY_* 目录则设为2，否则为1
 
 # Docker
